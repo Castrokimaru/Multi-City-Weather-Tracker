@@ -8,3 +8,11 @@ import (
 	"os"
 	"sync"
 )
+
+type WeatherResponse struct {
+	Name string `json:"name"`
+	Main struct {
+		Temp float64 `json:"temp"`
+	} `json:"main"`
+}
+
