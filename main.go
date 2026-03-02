@@ -24,3 +24,19 @@ func fetchWeather(city string, apiKey string, wg *sync.WaitGroup) {
 
 	url := fmt.Sprintf("http://api.openweathermap.org/data/2.5/weather?q=%s&appid=%s&units=metric", city, apiKey)
 
+ resp, err := http.Get(url)
+ if err != nil {
+	fmt.Printf("Error fetching %s: %v\n", city, err)
+	return
+}
+defer resp.Body.Close()
+// Decode the JSON response
+var data WeatherResponse
+if err := json.NewDecoder(resp.Body).Decode(&data); err != nil {
+	fmt.Printf("Error decoding %s: %v\n", city, err)
+	return
+}
+// result
+fmt.Printf("🌍 %-12s: %.1f°C\n", data.Name, data.Main.Temp)
+
+}
