@@ -16,3 +16,11 @@ type WeatherResponse struct {
 	} `json:"main"`
 }
 
+
+func fetchWeather(city string, apiKey string, wg *sync.WaitGroup) {
+	// Signal that this Goroutine is finished when the function ends
+	defer wg.Done()
+
+
+	url := fmt.Sprintf("http://api.openweathermap.org/data/2.5/weather?q=%s&appid=%s&units=metric", city, apiKey)
+
